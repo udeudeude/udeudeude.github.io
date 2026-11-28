@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101010">
+<title>Fluid Radio | Connection Test</title>
+<style>body{font:17px system-ui,sans-serif;background:#101010;color:#eee;max-width:34rem;margin:0 auto;padding:28px 20px}h1{font-size:1.65rem}p{line-height:1.5;color:#bbb}button{font:inherit;padding:14px 18px;border:0;border-radius:8px;background:#eee;color:#111;margin:4px 6px 4px 0}button:disabled{opacity:.45}audio{width:100%;margin:18px 0}dl{display:grid;grid-template-columns:1fr auto;gap:10px}dt{color:#bbb}dd{margin:0;font-variant-numeric:tabular-nums}small{color:#aaa}#status{font-weight:650;color:#fff}</style>
+<h1>Fluid Radio</h1><p>Channel 1 · cellular connection test</p>
+<p id="status" role="status">Ready</p>
+<button id="start">Play original stream</button><button id="stop" disabled>Stop</button>
+<audio id="audio" controls preload="none" playsinline></audio>
+<dl><dt>Original bitrate</dt><dd>128 Kbps MP3</dd><dt>Measured cellular speed</dt><dd>120 Kbps</dd><dt>Elapsed</dt><dd id="elapsed">0:00</dd><dt>Time playing</dt><dd id="playing">0:00</dd><dt>Time stalled</dt><dd id="stalled">0:00</dd><dt>Stall events</dt><dd id="events">0</dd></dl>
+<p><small>This is a diagnostic player, not yet the 48 Kbps version. It helps measure how the original stream behaves on your throttled connection. No images, trackers, or third-party scripts. It connects directly to Fluid Radio's streaming server.</small></p>
+<script>
+const url='https://uk4-vn.mixstream.net:9270/listen.mp3',a=document.querySelector('#audio'),status=document.querySelector('#status'),start=document.querySelector('#start'),stop=document.querySelector('#stop');let began=0,last=0,played=0,stalled=0,events=0,mode='idle',timer;
+function fmt(t){t=Math.floor(t/1000);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
+function change(m){const now=Date.now();if(last){if(mode==='playing')played+=now-last;else if(mode==='stalled')stalled+=now-last}last=now;if(m==='stalled'&&mode!=='stalled')events++;mode=m;status.textContent=m==='playing'?'Playing':m==='stalled'?'Buffering / interrupted':m==='stopped'?'Stopped':m==='paused'?'Paused':'Connecting';update()}
+function update(){const now=Date.now(),d=last?now-last:0;document.querySelector('#elapsed').textContent=fmt(began?now-began:0);document.querySelector('#playing').textContent=fmt(played+(mode==='playing'?d:0));document.querySelector('#stalled').textContent=fmt(stalled+(mode==='stalled'?d:0));document.querySelector('#events').textContent=events}
+start.onclick=async()=>{a.pause();a.removeAttribute('src');a.load();began=Date.now();last=0;played=stalled=events=0;change('stalled');a.src=url;start.disabled=true;stop.disabled=false;try{await a.play()}catch(e){status.textContent='Tap play in the audio control if needed'}};
+stop.onclick=()=>{a.pause();a.removeAttribute('src');a.load();change('stopped');start.disabled=false;stop.disabled=true;clearInterval(timer)};
+a.addEventListener('playing',()=>change('playing'));a.addEventListener('waiting',()=>{if(!a.paused)change('stalled')});a.addEventListener('stalled',()=>{if(!a.paused)change('stalled')});a.addEventListener('pause',()=>{if(a.src&&a.paused)change('paused')});a.addEventListener('error',()=>{change('stalled');status.textContent='Stream error. Tap Stop, then Play again.'});timer=setInterval(update,1000);
+</script></html>
