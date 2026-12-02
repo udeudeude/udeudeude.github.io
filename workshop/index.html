@@ -237,7 +237,8 @@
     'PnP-o-matic','GoLocal-on-a-Map-Asheville','Escape-Pod-Cast',
     'Sorting-Algorithms-with-Playing-Cards','TV-b-goner','Th-die-s-Cast',
     'Key-Scratch','TouchBarpalooza','Biofeedback-Play','AI-on-Kindle',
-    'Old-Man-JiGaZo','Incredible-Expanding-Gospel','AI-Voice-Library','sc-web'
+    'Old-Man-JiGaZo','Incredible-Expanding-Gospel','AI-Voice-Library','sc-web',
+    'solving-count-to-10'
   ]);
   function attach(card) {
     const details = card.querySelector('.expanded-content');
@@ -262,6 +263,9 @@
   existing.forEach(attach);
   // Explicitly documented application links; never infer a deployment from a repository name.
   const verifiedApps = {
+    'Maze-Seedling-Repropagation': [{label:'Try playable prototype',url:'https://udeudeude.github.io/Maze-Seedling-Repropagation/'}],
+    'Mmergent': [{label:'Try procedural cube',url:'https://udeudeude.github.io/Mmergent/'}],
+    'VR.Homebrewers.Museum': [{label:'Open museum',url:'https://udeudeude.github.io/VR.Homebrewers.Museum/'}],
     'Pashto-English': [{label:'Open Pashto ↔ English prototype',url:'https://udeudeude.github.io/Pashto-English/'}],
     'new-awesome-game-part-1': [{label:'Play New Awesome Game Part 1',url:'https://udeudeude.github.io/new-awesome-game-part-1/'}],
     'Dactyl-Nightmare-Lucid-Dream': [{label:'Play Dactyl Nightmare',url:'https://udeudeude.github.io/Dactyl-Nightmare-Lucid-Dream/'},{label:'Second-phone controller',url:'https://udeudeude.github.io/Dactyl-Nightmare-Lucid-Dream/controller.html'}],
@@ -325,6 +329,12 @@
     const description = document.createElement('p');
     description.className = 'description';
     const summaries = {
+      'Maps-for-the-masters':'Experimental original dungeon cartography in editable vector drawings, informed by architectural and mapmaking research.',
+      'Maze-Seedling-Repropagation':'Early playable iPhone reconstruction of the discontinued Seedling marble-maze companion. Historical fidelity and physical-board scanning are still experimental.',
+      'Mmergent':'Touch-reactive procedural cube toy with mutation, sound and camera backdrop. Does not track a physical MERGE Cube.',
+      'geomorph-o-matic':'Experimental tabletop cave geomorphs and editable architectural studies. Geometry, geological assumptions and playability remain under review.',
+      'Anki-Overdrive-Salvage':'Experimental effort to restore Anki Drive and Overdrive cars using an iPhone and Bluefy browser; working vehicle control is not established.',
+      'VR.Homebrewers.Museum':'Browser-based preservation experiments with early virtual-reality models, including a stereoscopic viewer. Original programs and physical Cardboard use are not yet validated.',
       'Pashto-English':'Experimental phone-first spoken Pashto–English translator. Speech recognition and translation accuracy are not yet validated; Pashto audio is experimental.',
       'new-awesome-game-part-1':'A new browser game.',
       'Dactyl-Nightmare-Lucid-Dream':'A browser-based, phone-first reconstruction of the 1991 virtual-reality arcade game.',
