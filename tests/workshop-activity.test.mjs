@@ -40,4 +40,8 @@ assert.match(html, /pashto.textContent = 'پښتو ↔ انګلیسي'/);
 assert.match(html, /if \(repo.name !== 'Pashto-English'\)/);
 assert.match(html, /no playable mission has yet been published or playtested/);
 assert.match(html, /physical controller verification is pending/);
+for (const name of ['Maps-for-the-masters','Maze-Seedling-Repropagation','Mmergent','geomorph-o-matic','Anki-Overdrive-Salvage','VR.Homebrewers.Museum'])
+ assert.ok(html.includes("'"+name+"':"), 'Reviewed new Workshop description or link: '+name);
+assert.match(html, /'solving-count-to-10'/);
+assert.match(html, /Historical fidelity and physical-board scanning are still experimental/);
 console.log('Workshop activity ordering, launch links and privacy checks passed');
