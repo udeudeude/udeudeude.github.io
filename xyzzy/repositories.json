@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-09",
+  "generated": "2026-12-02",
   "owner": "udeudeude",
   "repositories": [
     {
@@ -161,6 +161,34 @@
     {
       "name": "Pashto-English",
       "url": "https://github.com/udeudeude/Pashto-English"
+    },
+    {
+      "name": "solving-count-to-10",
+      "url": "https://github.com/udeudeude/solving-count-to-10"
+    },
+    {
+      "name": "Maps-for-the-masters",
+      "url": "https://github.com/udeudeude/Maps-for-the-masters"
+    },
+    {
+      "name": "Maze-Seedling-Repropagation",
+      "url": "https://github.com/udeudeude/Maze-Seedling-Repropagation"
+    },
+    {
+      "name": "Mmergent",
+      "url": "https://github.com/udeudeude/Mmergent"
+    },
+    {
+      "name": "geomorph-o-matic",
+      "url": "https://github.com/udeudeude/geomorph-o-matic"
+    },
+    {
+      "name": "VR.Homebrewers.Museum",
+      "url": "https://github.com/udeudeude/VR.Homebrewers.Museum"
+    },
+    {
+      "name": "Anki-Overdrive-Salvage",
+      "url": "https://github.com/udeudeude/Anki-Overdrive-Salvage"
     }
   ]
 }
