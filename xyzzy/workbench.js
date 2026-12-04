@@ -129,7 +129,7 @@
         picture.append(img);
       }
       return {
-        id: card.id === 'key-scratch' ? 'repo-key-scratch' : 'repo-' + card.id,
+        id: card.id.startsWith('repo-') ? card.id : 'repo-' + card.id,
         name, description:card.querySelector('.description')?.textContent?.trim() || '',
         status:card.querySelector('.status')?.textContent?.trim() || 'Workshop',
         group:'workshop',rank:rank+1,categories:'',visual:picture,
