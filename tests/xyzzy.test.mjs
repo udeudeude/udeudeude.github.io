@@ -14,6 +14,9 @@ assert.match(html, /data-view="workshop"[^>]*>Workshop<\/button>/);
 assert.match(html, /grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
 assert.match(html, /\.tile\.expanded\{grid-column:span 2\}/);
 assert.match(script, /const expandedProjects = new Set\(\)/);
+assert.match(script, /migrateProjectId\('repo-' \+ project\.id, project\.id\)/);
+assert.match(script, /mapped\.has\('repo-' \+ slug\(repo\.name\)\)/);
+
 assert.match(script, /expandedProjects\.has\(project\.id\)/);
 assert.match(script, /expandedProjects\.add\(project\.id\)/);
 assert.match(script, /expandedProjects\.delete\(project\.id\)/);
