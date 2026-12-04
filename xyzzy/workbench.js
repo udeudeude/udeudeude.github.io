@@ -269,6 +269,12 @@
     migrateProjectId('repo-th-die-s-cast','thdies-cast');
     migrateProjectId('repo-key-scratch','key-scratch');
     migrateProjectId('repo-anaglyph-and-friends-independent','anaglyph-friends');
+    // Repair IDs created by the earlier double-prefix bug before displaying cards.
+    // This moves only matching saved data, never discarding the destination's data.
+    for (const project of workshop) {
+      if (project.id.startsWith('repo-'))
+        migrateProjectId('repo-' + project.id, project.id);
+    }
     const mapped = new Map([...curated, ...workshop].map(p => [p.id, p]));
     const extras = [];
     for (const repo of repos) {
@@ -282,7 +288,7 @@
         'Pocket-Operations-Manual':'repo-pocket-operations-manual',
         'Play-by-Ear-GameCast':'repo-play-by-ear-gamecast',
         'Mergent':'repo-mergent'
-      })[repo.name] || knownRepoProject[repo.name];
+      })[repo.name] || knownRepoProject[repo.name] || (mapped.has('repo-' + slug(repo.name)) ? 'repo-' + slug(repo.name) : null);
       const repoUrl = httpsLink(repo.url) || 'https://github.com/' + OWNER + '/' + encodeURIComponent(repo.name);
       if (target && mapped.has(target)) {
         const p = mapped.get(target);
