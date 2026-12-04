@@ -26,6 +26,8 @@ assert.match(script, /Older v1 backups contain only links\/projects/);
 assert.match(script, /if \(payload\.version===2\)/);
 assert.match(script, /migrateProjectId\('repo-key-scratch','key-scratch'\)/);
 assert.match(script, /group:'workshop'/);
+assert.match(script, /card\.id\.startsWith\('repo-'\) \? card\.id : 'repo-' \+ card\.id/);
+assert.doesNotMatch(script, /'repo-' \+ card\.id,/);
 assert.match(script, /'Anaglyph-and-Friends-Independent-':'anaglyph-friends'/);
 assert.match(script, /migrateProjectId\('repo-anaglyph-and-friends-independent','anaglyph-friends'\)/);
 assert.match(script, /migrateProjectId\('repo-th-die-s-cast','thdies-cast'\)/);
