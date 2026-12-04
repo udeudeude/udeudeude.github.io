@@ -34,6 +34,8 @@
     .pashto-lettering .bilingual-mark{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;width:100%;font-size:clamp(.82rem,2.6vw,1.45rem);font-weight:750;letter-spacing:0;line-height:1.3}
     .pashto-lettering .bilingual-mark [lang="ps"]{font-size:1.13em;font-weight:700;direction:rtl}
     @media(max-width:690px){.pashto-lettering .bilingual-mark{font-size:clamp(.76rem,3vw,1rem);gap:5px}}
+    .banner.repository-lettering{padding:18px;background:linear-gradient(135deg,#264e62,#102c3d);text-align:center;letter-spacing:0;line-height:1.15;font-size:clamp(1.1rem,4vw,2.4rem)}
+    .banner.repository-lettering span{max-width:100%;overflow-wrap:anywhere}
     .banner.image{background:#1d3745;padding:10px}
     .banner.terminal{background:#030b05;color:#8eee91;justify-content:flex-start;padding:24px;font:clamp(1.05rem,3vw,1.4rem)/1.4 "Courier New",monospace;letter-spacing:.01em}
     .banner.terminal span{border-right:2px solid #8eee91;padding-right:5px}
@@ -315,6 +317,12 @@
     }
     // Distinct original vector cover art for browser apps and hardware experiments.
     const art = {
+      'Maps-for-the-masters': '<rect width="800" height="600" fill="#172f3c"/><path d="M160 80v420h470V180H430V80H160zm0 180h150v100h120v140M430 180v130h200" fill="none" stroke="#f2e6ce" stroke-width="16"/><g stroke="#c29e70" stroke-width="5"><path d="M135 120l-35 18m35 20l-35 18m35 20l-35 18m35 20l-35 18m35 20l-35 18m35 20l-35 18m35 20l-35 18m35 20l-35 18m35 20l-35 18m35 20l-35 18M630 210l35-18m-35 55l35-18m-35 55l35-18m-35 55l35-18m-35 55l35-18m-35 55l35-18"/></g>',
+      'Maze-Seedling-Repropagation': '<rect width="800" height="600" fill="#233a40"/><rect x="135" y="65" width="530" height="470" rx="20" fill="#bd9260"/><rect x="180" y="105" width="440" height="390" fill="#e5d5ae"/><path d="M210 130h380v80H300v85h210v100H270v70M420 210v-65M350 295v95h120M520 395v65" fill="none" stroke="#6d4d31" stroke-width="19" stroke-linejoin="round"/><circle cx="225" cy="155" r="21" fill="#b54b3c"/><circle cx="550" cy="450" r="21" fill="#4c8679"/>',
+      'Mmergent': '<rect width="800" height="600" fill="#142b40"/><path d="M400 72L640 206v258L400 590 160 464V206Z" fill="#28576b" stroke="#9bd2d5" stroke-width="13"/><path d="M400 72v260l240-126M400 332L160 206m240 126v258" fill="none" stroke="#9bd2d5" stroke-width="12"/><path d="M310 250q75-90 150 5t-15 145q-120 45-155-40" fill="none" stroke="#e6b67e" stroke-width="20"/><circle cx="405" cy="300" r="25" fill="#e6b67e"/>',
+      'geomorph-o-matic': '<rect width="800" height="600" fill="#162d37"/><path d="M0 150Q150 50 290 170T550 125T800 180V600H0Z" fill="#536b66"/><path d="M0 280Q140 170 280 285T530 270T800 320V600H0Z" fill="#9a896b"/><path d="M75 600V410Q145 290 230 405T400 420Q500 270 610 405T740 420V600" fill="#152d36" stroke="#d0b78d" stroke-width="13"/><path d="M95 515h615" stroke="#91b5b0" stroke-width="8" stroke-dasharray="14 20"/>',
+      'VR.Homebrewers.Museum': '<rect width="800" height="600" fill="#152a42"/><g fill="none" stroke="#b4d9e1" stroke-width="11"><path d="M140 160l180-90 180 90-180 95zM140 160v220l180 95V255M500 160v220l-180 95"/><path d="M400 270l160-80 140 80-140 80zM400 270v175l160 80V350M700 270v175l-140 80"/></g><circle cx="320" cy="320" r="45" fill="#d7ae7b"/><circle cx="560" cy="390" r="45" fill="#d7ae7b"/>',
+      'Anki-Overdrive-Salvage': '<rect width="800" height="600" fill="#142a3a"/><path d="M0 430Q200 70 440 180T800 115" fill="none" stroke="#485766" stroke-width="190"/><path d="M0 430Q200 70 440 180T800 115" fill="none" stroke="#a3bdc4" stroke-width="6" stroke-dasharray="40 35"/><g transform="translate(370 260) rotate(-27)"><rect x="-100" y="-55" width="200" height="110" rx="38" fill="#d57b4e" stroke="#f5d5a9" stroke-width="10"/><rect x="-45" y="-42" width="90" height="84" rx="18" fill="#203a4c"/><path d="M-75-45v90M75-45v90" stroke="#182c39" stroke-width="13"/></g>',
       'Dactyl-Nightmare-Lucid-Dream': '<rect width="800" height="600" fill="#122437"/><path d="M100 480L260 190L400 360L545 155L700 480Z" fill="#375b74" stroke="#9fd4d6" stroke-width="10"/><circle cx="400" cy="260" r="78" fill="#dfab70"/><path d="M360 260h80m-40-40v80" stroke="#15283c" stroke-width="12"/><path d="M90 525h620" stroke="#7cb5bc" stroke-width="7"/>',
       'earbud-controller-': '<rect width="800" height="600" fill="#182d43"/><path d="M230 180c-110-80-155 85-45 150l90 55v90M570 180c110-80 155 85 45 150l-90 55v90" stroke="#d5e8f2" stroke-width="24" fill="none" stroke-linecap="round"/><circle cx="275" cy="185" r="74" fill="#79a6be" stroke="#d5e8f2" stroke-width="16"/><circle cx="525" cy="185" r="74" fill="#79a6be" stroke="#d5e8f2" stroke-width="16"/><path d="M320 435h160m-80-80v160" stroke="#e9c38b" stroke-width="18" stroke-linecap="round"/>',
       'Bright-Lines': '<rect width="800" height="600" fill="#10253b"/><g fill="none" stroke-width="13"><path d="M100 470L280 120L430 470L620 170" stroke="#91d8d8"/><path d="M100 350L270 420L470 120L710 350" stroke="#e5bd83"/><path d="M120 180L410 350L690 160" stroke="#c8a5e6"/></g>',
@@ -322,8 +330,14 @@
       'Old-Man-JiGaZo': '<rect width="800" height="600" fill="#20394b"/><g stroke="#bcdce5" stroke-width="7"><rect x="170" y="100" width="140" height="140" rx="20" fill="#6a8ca7"/><rect x="330" y="100" width="140" height="140" rx="20" fill="#e1b782"/><rect x="490" y="100" width="140" height="140" rx="20" fill="#6a8ca7"/><rect x="170" y="260" width="140" height="140" rx="20" fill="#e1b782"/><rect x="330" y="260" width="140" height="140" rx="20" fill="#6a8ca7"/><rect x="490" y="260" width="140" height="140" rx="20" fill="#e1b782"/></g><path d="M270 160q60-90 120 0t120 0" fill="none" stroke="#fff" stroke-width="14"/>',
       'Pocket-Operations-Mobile-Depot': '<rect width="800" height="600" fill="#1c3548"/><rect x="210" y="85" width="380" height="430" rx="24" fill="#d4a968"/><rect x="245" y="125" width="310" height="120" rx="8" fill="#293b42"/><path d="M265 185h270" stroke="#95d7be" stroke-width="9"/><g fill="#273945"><circle cx="300" cy="310" r="35"/><circle cx="400" cy="310" r="35"/><circle cx="500" cy="310" r="35"/><circle cx="300" cy="410" r="35"/><circle cx="400" cy="410" r="35"/><circle cx="500" cy="410" r="35"/></g>'
     };
-    const drawing = art[repo.name] || '<rect width="800" height="600" fill="#1b394d"/><path d="M160 430L400 150L640 430Z" fill="none" stroke="#b4e2e9" stroke-width="18"/><circle cx="400" cy="310" r="75" fill="none" stroke="#e5bf89" stroke-width="14"/>';
-    if (repo.name !== 'Pashto-English')
+    const drawing = art[repo.name] || null;
+    if (!drawing && repo.name !== 'Pashto-English') {
+      banner.className = 'banner repository-lettering';
+      const mark = document.createElement('span');
+      mark.textContent = repo.name.replace(/[-_.]+/g, ' ').trim();
+      banner.append(mark);
+    }
+    if (drawing && repo.name !== 'Pashto-English')
       banner.innerHTML = '<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + drawing + '</svg>';
     const content = document.createElement('div');
     content.className = 'content';
