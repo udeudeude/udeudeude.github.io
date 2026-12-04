@@ -47,7 +47,7 @@ assert.match(html, /Historical fidelity and physical-board scanning are still ex
 for (const resource of ['Read current design state','Inspect cave geomorph study','Read restoration notes'])
  assert.ok(html.includes(resource), 'Direct Workshop research link: '+resource);
 for (const name of ['Maps-for-the-masters','Maze-Seedling-Repropagation','Mmergent','geomorph-o-matic','VR.Homebrewers.Museum','Anki-Overdrive-Salvage'])
- assert.match(html, new RegExp("'"+name.replace(/[.*+?^${}()|[\]\\]/g,'\\console.log('Workshop activity ordering')+"': '<rect"), 'Custom vector tile illustration: '+name);
+ assert.ok(html.includes("'"+name+"': '<rect"), 'Custom vector tile illustration: '+name);
 assert.match(html, /banner.className = 'banner repository-lettering'/);
 assert.doesNotMatch(html, /M160 430L400 150L640 430Z/);
 console.log('Workshop activity ordering, launch links and privacy checks passed');
