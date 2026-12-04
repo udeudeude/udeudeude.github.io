@@ -49,5 +49,7 @@ for (const resource of ['Read current design state','Inspect cave geomorph study
 for (const name of ['Maps-for-the-masters','Maze-Seedling-Repropagation','Mmergent','geomorph-o-matic','VR.Homebrewers.Museum','Anki-Overdrive-Salvage'])
  assert.ok(html.includes("'"+name+"': '<rect"), 'Custom vector tile illustration: '+name);
 assert.match(html, /banner.className = 'banner repository-lettering'/);
+for (const name of ["Blue-Driving","Pocket-Operations-Manual","Play-by-Ear-GameCast","MPK249-Universal-Map","Maze-Seedling-Rejuvenation","Sphero-Laboratory","Escape-Team-Activate","Mergent","PhomemoMuma","new-awesome-game-part-1"])
+ assert.ok(html.includes("'"+name+"': '<rect"), 'Project-specific dynamic artwork: '+name);
 assert.doesNotMatch(html, /M160 430L400 150L640 430Z/);
 console.log('Workshop activity ordering, launch links and privacy checks passed');
