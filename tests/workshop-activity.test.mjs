@@ -44,4 +44,6 @@ for (const name of ['Maps-for-the-masters','Maze-Seedling-Repropagation','Mmerge
  assert.ok(html.includes("'"+name+"':"), 'Reviewed new Workshop description or link: '+name);
 assert.match(html, /'solving-count-to-10'/);
 assert.match(html, /Historical fidelity and physical-board scanning are still experimental/);
+for (const resource of ['Read current design state','Inspect cave geomorph study','Read restoration notes'])
+ assert.ok(html.includes(resource), 'Direct Workshop research link: '+resource);
 console.log('Workshop activity ordering, launch links and privacy checks passed');
