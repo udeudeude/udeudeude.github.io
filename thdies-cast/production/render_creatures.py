@@ -37,7 +37,8 @@ IDENTITY = "I am Brother Rubicon. The die's cast."
 PAUSE = 0.32
 APPROVED_SCRIPTS = json.loads((ROOT / "production" / "approved_random_access_intros.json").read_text(encoding="utf-8"))
 INSTRUCTION = "This is Creatures Behaving Strangely.\n\n" + APPROVED_SCRIPTS["encounter"]
-assert APPROVED_SCRIPTS["version"] == 1
+assert APPROVED_SCRIPTS["version"] == 2
+assert 14 in APPROVED_SCRIPTS["encounter_episodes"]
 
 def manuscript():
     txt = SOURCE.read_text(encoding="utf-8")
