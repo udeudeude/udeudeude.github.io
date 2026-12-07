@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "status": "approved, audio regeneration not yet authorized",
+  "dice": "You may be accustomed to podcasts that reward listening from beginning to end. This is not one of them. In fact, I would advise against that here. It may resemble a podcast, but you should think of it as a set of dice. You are not meant to hear every roll, and certainly not in order.\n\nSeek to a random point among the rolls. Disregard whatever roll you happen to interrupt. The next complete roll is yours.",
+  "dice_episodes": [
+    1,
+    2,
+    3,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "encounter": "You may be accustomed to podcasts that reward listening from beginning to end. This is not one of them. In fact, I would advise against that here. You are not meant to hear the whole recording, and certainly not in order.\n\nSeek to a random point during the encounters. Ignore any encounter already in progress. Your encounter is the next complete scene you hear from its beginning.",
+  "encounter_episodes": [
+    4,
+    14,
+    15
+  ],
+  "linear_episodes_excluded": [
+    5
+  ],
+  "spoken_identifiers": {
+    "4": "This is the Wilderness Oracle.",
+    "14": "This is Creatures Behaving Strangely.",
+    "15": "This is Relics and Curiosities."
+  },
+  "placement": "Opening observation if already present; I am Brother Rubicon. The die's cast.; title identification for encounter episodes; approved shared instructions. Retain concise episode-specific dice-method explanation before the common dice instructions, and preserve all spoken outcomes and closing codas.",
+  "production_policy": "These are exact approved spoken words, including sentence ordering, contractions, punctuation, and paragraph break. Do not silently paraphrase. Do not regenerate audio until the user directs it."
+}
