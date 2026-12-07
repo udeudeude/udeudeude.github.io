@@ -43,7 +43,8 @@ D4D8D12={
 APPROVED_SCRIPTS=json.loads(
     (BASE/"production"/"approved_random_access_intros.json").read_text(encoding="utf-8")
 )
-assert APPROVED_SCRIPTS["version"] == 1
+assert APPROVED_SCRIPTS["version"] == 2
+assert APPROVED_SCRIPTS["dice_episodes"] == list(range(6,14))
 SEEK_SINGLE=APPROVED_SCRIPTS["dice"]
 SEEK_PAIR=APPROVED_SCRIPTS["dice"]
 SIGNATURE="I am Brother Rubicon. The die's cast."
