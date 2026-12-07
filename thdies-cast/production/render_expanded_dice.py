@@ -37,17 +37,15 @@ D4D8D12={
     13:("D12 · Twelve Paths",12,30,20261025),
 }
 
-# Read a seek instruction as a practical direction, not a slogan.
-SEEK_SINGLE=(
-    "Seek to a random point during the dice rolls. "
-    "Ignore any number already in progress. "
-    "Your roll is the next number you hear from its beginning."
+# Approved spoken explanation for all dice methods, in the producer's own
+# exact wording. Keep the method-specific preface before this shared block.
+# Never maintain a different copy in this renderer.
+APPROVED_SCRIPTS=json.loads(
+    (BASE/"production"/"approved_random_access_intros.json").read_text(encoding="utf-8")
 )
-SEEK_PAIR=(
-    "Seek to a random point during the rolls. "
-    "If a roll has already begun, disregard it. "
-    "Wait for the next roll to begin, then use both dice and their sum."
-)
+assert APPROVED_SCRIPTS["version"] == 1
+SEEK_SINGLE=APPROVED_SCRIPTS["dice"]
+SEEK_PAIR=APPROVED_SCRIPTS["dice"]
 SIGNATURE="I am Brother Rubicon. The die's cast."
 SIGNATURE_BEAT=.32
 
