@@ -1,5 +1,10 @@
 # Th'die's Cast, five-episode pilot season
 
+## Approved script revision, pending narrated release
+
+The **exact, producer-approved spoken dice and oracle explanations** are in [`approved_random_access_intros.json`](approved_random_access_intros.json), backed by the [editorial document](https://github.com/udeudeude/Th-die-s-Cast/blob/main/docs/APPROVED_RANDOM_ACCESS_INTROS.md). Active encounter renderers and `render_expanded_dice.py` load this shared source. The **currently published audio still has the older instructions** until the next designated introduction-only audio revision. Cover episodes 01–04 and 06–15, leaving 05 (the continuous countdown) alone. Maintain the existing **fifteen** stable episode identities, all outcome and encounter audio, original codas, and approved voice levels. Do not use the archived five-episode generator to republish the feed.
+
+
 This folder contains the reproducible source for five initial podcast episodes.
 The raw vocal source is Kokoro `bm_lewis`, narrating as **Brother Rubicon**,
 with the user-selected **Saved 02 · Natural pitch, light room** voice recipe.
