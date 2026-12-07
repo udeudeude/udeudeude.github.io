@@ -1,11 +1,8 @@
 {
-  "version": 1,
-  "status": "approved, audio regeneration not yet authorized",
+  "version": 2,
+  "status": "approved text, scoped to eight current balanced dice episodes and three encounter oracles; introduction-only audio regeneration awaits producer approval",
   "dice": "You may be accustomed to podcasts that reward listening from beginning to end. This is not one of them. In fact, I would advise against that here. It may resemble a podcast, but you should think of it as a set of dice. You are not meant to hear every roll, and certainly not in order.\n\nSeek to a random point among the rolls. Disregard whatever roll you happen to interrupt. The next complete roll is yours.",
   "dice_episodes": [
-    1,
-    2,
-    3,
     6,
     7,
     8,
@@ -29,6 +26,12 @@
     "14": "This is Creatures Behaving Strangely.",
     "15": "This is Relics and Curiosities."
   },
-  "placement": "Opening observation if already present; I am Brother Rubicon. The die's cast.; title identification for encounter episodes; approved shared instructions. Retain concise episode-specific dice-method explanation before the common dice instructions, and preserve all spoken outcomes and closing codas.",
-  "production_policy": "These are exact approved spoken words, including sentence ordering, contractions, punctuation, and paragraph break. Do not silently paraphrase. Do not regenerate audio until the user directs it."
+  "placement": "For episodes 06-13 retain their observation, signature and method-specific explanation, then speak the exact approved dice text. For 04,14,15 retain observation (where applicable), Brother Rubicon signature, and spoken episode identification, then the exact approved encounter text. Leave episodes 01-03 and 05 recordings unchanged.",
+  "production_policy": "These are exact approved spoken words, including sentence ordering, contractions, punctuation, and paragraph break. Do not silently paraphrase. Do not regenerate audio until the user directs it.",
+  "historical_dice_episodes_excluded": [
+    1,
+    2,
+    3
+  ],
+  "historical_dice_note": "Preserve original pilot episodes 01 D20 shuffled sets (mathematically balanced), 02 2D6 independent draws (empirically unbalanced), and 03 D100 independent draws (six outcomes absent) as historical recordings. Do not splice in the new contemporary introduction or revoice their original narration. Episode 01 remains mathematically usable but is a historical pilot edition."
 }
