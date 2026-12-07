@@ -1,10 +1,7 @@
 name: Publish expanded balanced dice season
+# Archival 13-episode builder. Never auto-run when editing narration: 
+# the published feed has 15 episodes, and new intro updates need a splice-only release.
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'thdies-cast/production/render_expanded_dice.py'
-      - '.github/workflows/publish-expanded-dice.yml'
   workflow_dispatch:
 
 permissions:
