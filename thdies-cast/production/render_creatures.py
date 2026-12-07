@@ -35,11 +35,9 @@ GUID = "urn:thdies-cast:encounters:14:v1"
 TITLE = "Creatures Behaving Strangely"
 IDENTITY = "I am Brother Rubicon. The die's cast."
 PAUSE = 0.32
-INSTRUCTION = (
-    "This is Creatures Behaving Strangely. Seek to a random point during the encounters. "
-    "Ignore any encounter already in progress. "
-    "Your encounter is the next complete scene you hear from its beginning."
-)
+APPROVED_SCRIPTS = json.loads((ROOT / "production" / "approved_random_access_intros.json").read_text(encoding="utf-8"))
+INSTRUCTION = "This is Creatures Behaving Strangely.\n\n" + APPROVED_SCRIPTS["encounter"]
+assert APPROVED_SCRIPTS["version"] == 1
 
 def manuscript():
     txt = SOURCE.read_text(encoding="utf-8")
