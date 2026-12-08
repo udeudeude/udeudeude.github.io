@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shadowdark Candle: Two Musical Auditions | Th'die's Cast</title>
+<meta name="description" content="Two original six-minute SuperCollider musical studies of an auditory candle. Compare glass-like and wooden timbres while testing whether time remaining can be heard.">
+<style>
+:root{color-scheme:dark;--bg:#11141a;--card:#1c222a;--edge:#414348;--text:#e7e2d4;--muted:#aba697;--gold:#dbc08a;--focus:#f4d795}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,sans-serif}
+main{max-width:850px;margin:auto;padding:2.3rem 1.2rem 5rem}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.18}
+h1{font-size:clamp(2rem,7vw,3.5rem);margin:.45rem 0 .9rem}
+h2{font-size:1.48rem;margin:.1rem 0 .5rem}
+.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.14em;font-size:.75rem}
+p{margin:.55rem 0 1.2rem;max-width:72ch}
+.muted,small{color:var(--muted)}
+a{color:var(--gold);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:1rem;margin:2rem 0}
+article{border:1px solid var(--edge);background:var(--card);border-radius:14px;padding:1.15rem}
+article p{min-height:4.1em}
+audio{display:block;width:100%;margin:1rem 0}
+button{border:1px solid #887b62;color:var(--text);background:#32313a;border-radius:7px;padding:.65rem .9rem;font:inherit;cursor:pointer}
+button:hover{background:#43414a}
+.status{font-size:.84rem;color:var(--gold);min-height:1.5em;margin:.65rem 0 0}
+table{border-collapse:collapse;width:100%;margin:1rem 0 1.7rem}
+th,td{text-align:left;padding:.53rem .7rem;border-bottom:1px solid var(--edge)}
+th{font-size:.84rem;color:var(--muted)}
+details{padding:1rem;border:1px solid var(--edge);border-radius:8px}
+summary{cursor:pointer;color:var(--gold)}
+footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--edge);color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<p class="eyebrow">Th'die's Cast · Composition laboratory · 001</p>
+<h1>When the Candle Remembers</h1>
+<p>Two original SuperCollider compositions exploring an auditory candle for Shadowdark. These are <strong>six-minute musical studies</strong>, not finished sixty-minute timers. They are not podcast episodes.</p>
+<p>The question: <em>can you ignore the music, return to it at an arbitrary moment, and hear roughly how much time remains?</em> Unlike a ticking countdown, these scores are intended to sound like music.</p>
+<section class="cards" aria-label="Compare original music auditions">
+<article>
+<h2>Glass Liturgy</h2>
+<p class="muted">Hollow glass-like tones mark the remaining segments. Soft felt harmonics, low breathing reeds, and a melodic answer inhabit the space between counts.</p>
+<audio controls preload="metadata" src="./audio/candle-glass-six-minute-audition.mp3"></audio>
+<button type="button" class="random">Enter at a random moment</button>
+<div class="status" role="status"></div>
+<p><small><a href="./audio/candle-glass-six-minute-audition.mp3">Direct recording</a></small></p>
+</article>
+<article>
+<h2>Wood and Wire</h2>
+<p class="muted">The same written score, but its time-reading beads are tuned wooden resonators. Shorter decays make the counting information crisper.</p>
+<audio controls preload="metadata" src="./audio/candle-wood-six-minute-audition.mp3"></audio>
+<button type="button" class="random">Enter at a random moment</button>
+<div class="status" role="status"></div>
+<p><small><a href="./audio/candle-wood-six-minute-audition.mp3">Direct recording</a></small></p>
+</article>
+</section>
+<h2>Listen before learning the code</h2>
+<p>Try each recording from a random moment. First judge whether you'd want this music playing while running a game. Then decide whether you can work out the remaining time from a short listening window. <strong>Musicality and legibility must both succeed.</strong></p>
+<details>
+<summary>Reveal how time is encoded</summary>
+<p>In the demonstration, every minute represents ten minutes of a real candle. The distinctive opening group of notes loses one note at each new minute.</p>
+<table>
+<thead><tr><th>Audition position</th><th>Time suggested</th><th>Notes in the cue</th></tr></thead>
+<tbody>
+<tr><td>0–1 minute</td><td>60–50 minutes left</td><td>6</td></tr>
+<tr><td>1–2 minutes</td><td>50–40 minutes left</td><td>5</td></tr>
+<tr><td>2–3 minutes</td><td>40–30 minutes left</td><td>4</td></tr>
+<tr><td>3–4 minutes</td><td>30–20 minutes left</td><td>3</td></tr>
+<tr><td>4–5 minutes</td><td>20–10 minutes left</td><td>2</td></tr>
+<tr><td>5–6 minutes</td><td>Final 10 minutes</td><td>1</td></tr>
+</tbody>
+</table>
+<p>The flame extinguishes at 6:00; the short tail is not timer time. A finished hour-long version would preserve natural musical speed rather than stretching the six-minute study.</p>
+</details>
+<footer>
+<p>Composed and rendered with SuperCollider's non-realtime synthesis engine. No generative music service, third-party samples, images, or copyrighted melodies. <a href="./CandleDraft.scd">Read or edit the complete original score</a> · <a href="./README.md">Production notes</a> · <a href="../../">Return to the podcast</a>.</p>
+</footer>
+</main>
+<script>
+for (const card of document.querySelectorAll('article')) {
+  const button=card.querySelector('button.random');
+  const player=card.querySelector('audio');
+  const status=card.querySelector('.status');
+  button.addEventListener('click', () => {
+    const position=11+Math.random()*333;
+    function enter() {
+      player.currentTime=position;
+      player.play().catch(() => {});
+      status.textContent='Entered at '+Math.floor(position/60)+':'+String(Math.floor(position%60)).padStart(2,'0')+'. Try listening without looking at the counter.';
+    }
+    if (player.readyState>=1) enter();
+    else {player.addEventListener('loadedmetadata',enter,{once:true});player.load();}
+  });
+}
+</script>
+</body>
+</html>
