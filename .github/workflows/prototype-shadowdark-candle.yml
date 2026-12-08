@@ -1,0 +1,98 @@
+name: Render original Shadowdark candle musical auditions
+
+# One-time experimental renderer, not a podcast episode or feed change.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/prototype-shadowdark-candle.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shadowdark-candle-prototype-render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+      - name: Install original-music synthesis studio
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y supercollider-language supercollider-server ffmpeg
+          sclang -h | head -12
+          command -v scsynth
+      - name: Render Glass Liturgy and Wood and Wire compositions
+        shell: bash
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          set -euo pipefail
+          mkdir -p thdies-cast/laboratory/shadowdark/audio
+          for palette in glass wood; do
+            echo "RENDER $palette"
+            timeout 420s sclang -D thdies-cast/laboratory/shadowdark/CandleDraft.scd "/tmp/candle-$palette.wav" "$palette"
+            test -s "/tmp/candle-$palette.wav"
+            ffprobe -v error -show_entries format=duration,size \
+              -of default=noprint_wrappers=1 "/tmp/candle-$palette.wav"
+            ffmpeg -hide_banner -loglevel error -nostdin -y \
+              -i "/tmp/candle-$palette.wav" \
+              -af "volume=4dB,alimiter=limit=0.90:level=false" \
+              -c:a libmp3lame -b:a 160k \
+              "thdies-cast/laboratory/shadowdark/audio/candle-$palette-six-minute-audition.mp3"
+          done
+      - name: Verify duration, dynamics, uniqueness and no podcast edits
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,subprocess,hashlib
+          from pathlib import Path
+          audio = Path('thdies-cast/laboratory/shadowdark/audio')
+          checksums = []
+          for style in ('glass','wood'):
+              path = audio / f'candle-{style}-six-minute-audition.mp3'
+              data = json.loads(subprocess.check_output([
+                  'ffprobe','-v','error','-show_entries','format=duration,size',
+                  '-of','json',str(path)],text=True))['format']
+              duration = float(data['duration'])
+              size = int(data['size'])
+              assert 365.0 < duration < 367.5, (path,duration)
+              assert size > 4_000_000, (path,size)
+              digest = hashlib.sha256(path.read_bytes()).hexdigest()
+              checksums.append(digest)
+              print('VALID',path,'seconds=',duration,'bytes=',size,'sha256=',digest)
+          assert len(set(checksums))==2, 'Palettes sound identical'
+          PY
+          test "$(find thdies-cast/audio -name '*.mp3' | wc -l)" -eq 15
+          git diff --exit-code -- thdies-cast/feed.xml thdies-cast/audio
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-shadowdark-candle-auditions
+          path: |
+            thdies-cast/laboratory/shadowdark/audio/*.mp3
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Publish audition files only, never modify the 15-episode feed
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add thdies-cast/laboratory/shadowdark/audio/*.mp3
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish two original six-minute SuperCollider Shadowdark candle auditions"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
